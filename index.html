@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광고의 이해 · 기말 서술형 채점기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>광고의 이해 <span>기말 채점기</span></h1>
+    <p class="sub">6장 촉진믹스 · 7장 광고와 커뮤니케이션 · 8장 광고 목표 및 예산</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls">
+    <div class="ctl">
+      <label>단원</label>
+      <div class="seg" id="chSeg">
+        <button data-v="all" class="on">전체</button>
+        <button data-v="6">6장</button>
+        <button data-v="7">7장</button>
+        <button data-v="8">8장</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label>유형</label>
+      <div class="seg" id="typeSeg">
+        <button data-v="서술형" class="on">서술형</button>
+        <button data-v="단답형">단답형</button>
+        <button data-v="all">전체</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label>출제</label>
+      <div class="seg" id="modeSeg">
+        <button data-v="random" class="on">랜덤</button>
+        <button data-v="order">순서대로</button>
+        <button data-v="star">★ 교수님 강조만</button>
+        <button data-v="wrong">오답노트</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="empty card hidden" id="empty"></div>
+  <section class="card" id="card">
+    <div class="qmeta" id="qmeta"></div>
+    <h2 class="q" id="qtext"></h2>
+    <textarea id="answer" placeholder="답안을 작성하세요. (Ctrl + Enter로 채점)"></textarea>
+    <div class="btns">
+      <button class="primary" id="gradeBtn">채점하기</button>
+      <button id="skipBtn">건너뛰기</button>
+      <button id="nextBtn" class="hidden primary">다음 문제 →</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="scorebox">
+        <div class="score" id="score"></div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <h3>채점 기준</h3>
+      <p class="hint">빠진 항목이 있지만 같은 뜻으로 썼다면 항목을 눌러 <b>인정</b>할 수 있어요.</p>
+      <ul class="rubric" id="rubric"></ul>
+      <h3>모범 답안</h3>
+      <div class="model" id="model"></div>
+    </div>
+  </section>
+
+  <p class="foot">키워드 기반 자동채점입니다. 표현이 달라 놓친 항목은 직접 인정하고, 모범 답안과 비교하며 공부하세요.</p>
+</main>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
